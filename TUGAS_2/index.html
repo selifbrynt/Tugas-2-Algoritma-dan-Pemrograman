@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login to SITTA-UT</title>
+    <!-- CSS Bawaan (tetap dipanggil agar struktur foldermu tidak error) -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Tailwind CSS untuk Styling Modern -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- SweetAlert2 untuk Pop up -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    
+</head>
+<body class="min-h-screen relative overflow-hidden w-full">
+
+    <!-- Elemen Wave (Gelombang) di bagian bawah -->
+    <svg viewBox="0 0 1440 320" class="absolute bottom-0 left-0 w-full z-0 drop-shadow-lg pointer-events-none" preserveAspectRatio="none" style="height: 40vh; min-height: 250px;">
+        <!-- Gelombang Biru (Latar) -->
+        <path fill="#1e3a8a" fill-opacity="1" d="M0,160L48,176C96,192,192,224,288,213.3C384,203,480,149,576,144C672,139,768,181,864,197.3C960,213,1056,203,1152,176C1248,149,1344,107,1392,85.3L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
+        <!-- Gelombang Oranye (Depan) -->
+        <path fill="#f97316" fill-opacity="0.9" d="M0,256L48,229.3C96,203,192,149,288,149.3C384,149,480,203,576,213.3C672,224,768,192,864,170.7C960,149,1056,139,1152,149.3C1248,160,1344,192,1392,208L1440,224L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
+    </svg>
+
+    <!-- Wrapper Card Login -->
+    <div class="z-10 w-full max-w-md px-4 absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
+        <div class="bg-white rounded-2xl shadow-2xl p-8 sm:p-10 floating-card border border-gray-100">
+            
+            <!-- Logo & Judul -->
+            <div class="text-center mb-8">
+                <div class="bg-blue-50 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 border-2 border-blue-100">
+                    <i class="fa-solid fa-book-open text-3xl text-blue-900"></i>
+                </div>
+                <h1 class="text-3xl font-bold text-blue-900 mb-1">SITTA-UT</h1>
+                <p class="text-gray-500 text-sm font-medium">Sistem Informasi Tracking & Bahan Ajar</p>
+            </div>
+
+            <!-- Form -->
+            <form id="loginForm" class="space-y-5">
+                
+                <!-- Input Email -->
+                <div>
+                    <label for="email" class="block text-sm font-semibold text-gray-600 mb-1.5">Email Akses</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+                            <i class="fa-solid fa-envelope text-gray-400"></i>
+                        </div>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            placeholder="Contoh: admin@ut.ac.id" 
+                            class="w-full pl-10 pr-4 py-3 rounded-lg border border-gray-300 bg-gray-50 focus:bg-white focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all text-sm"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <!-- Input Password -->
+                <div>
+                    <label for="password" class="block text-sm font-semibold text-gray-600 mb-1.5">Kata Sandi</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+                            <i class="fa-solid fa-lock text-gray-400"></i>
+                        </div>
+                        <input 
+                            type="password" 
+                            id="password" 
+                            placeholder="Masukkan password Anda" 
+                            class="w-full pl-10 pr-4 py-3 rounded-lg border border-gray-300 bg-gray-50 focus:bg-white focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all text-sm"
+                            required
+                        >
+                    </div>
+                    <div class="flex justify-end mt-2">
+                        <a href="#" id="forgetLink" class="text-xs text-blue-600 hover:text-orange-500 font-medium transition-colors">Lupa Password?</a>
+                    </div>
+                </div>
+
+                <!-- Tombol Login -->
+                <button 
+                    type="submit" 
+                    class="w-full bg-orange-500 hover:bg-orange-600 text-white font-bold py-3.5 px-4 rounded-lg shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2 mt-2"
+                >
+                    <i class="fa-solid fa-right-to-bracket"></i> Masuk Sistem
+                </button>
+            </form>
+
+            <!-- Garis Pemisah -->
+            <div class="mt-8 mb-6 border-t border-gray-100"></div>
+
+            <!-- Link Register -->
+            <div class="text-center">
+                <p class="text-sm text-gray-500">
+                    Belum memiliki akses? 
+                    <a href="#" id="registerLink" class="text-orange-500 hover:text-orange-600 font-bold transition-colors">
+                        Buat Akun Baru
+                    </a>
+                </p>
+            </div>
+            
+        </div>
+    </div>
+
+    <!-- Memanggil script dari file external sesuai kodemu -->
+    <script src="js/data.js"></script>
+    <script src="js/script.js"></script>
+
+    <!-- Data Dummy khusus untuk preview di layar ini (bisa dihapus saat disatukan di foldermu) -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Kita inject data dummy ke sistem jika file data.js tidak terbaca di preview
+            window.dataPengguna = window.dataPengguna || [
+                { email: 'admin@ut.ac.id', password: 'password123', nama: 'Admin SITTA' }
+            ];
+        });
+    </script>
+</body>
+</html>

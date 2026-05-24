@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informasi Stok Bahan Ajar - SITTA UT</title>
+    
+    <!-- CSS Asli Milikmu -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Tailwind CSS & Libraries -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <!-- Menggunakan FontAwesome 6 (lebih modern) untuk beberapa ikon tambahan -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+   
+</head>
+
+<body class="min-h-screen relative overflow-x-hidden">
+
+    <!-- Navbar Baru Tailwind -->
+     <nav class="bg-[#1e3a8a] text-white px-6 py-4 flex flex-wrap justify-between items-center relative z-50 shadow-md">
+        <!-- Bagian Kiri: Logo -->
+        <div class="flex items-center gap-4">
+            <a href="dashboard.html" class="flex items-center gap-3">
+                <div class="bg-white p-2 rounded-lg shadow-sm">
+                    <i class="fa-solid fa-book-open text-blue-900 text-xl"></i>
+                </div>
+                <span class="font-bold text-xl tracking-wide hidden sm:block">SITTA-UT</span>
+            </a>
+        </div>
+        
+      
+        <div class="flex items-center gap-8">
+            <ul class="hidden md:flex space-x-8 items-center font-medium text-sm m-0 p-0">
+                <li><a href="stock.html" class="text-orange-300 transition-colors border-b-2 border-orange-500 pb-1">Informasi Bahan Ajar</a></li>
+                <li><a href="tracking.html" class=" hover:text-orange-300 transition-colors border-b-2  border-transparent hover:border-orange-500 pb-1">Tracking Pengiriman</a></li>
+                
+                <li class="relative pb-2 pt-2" id="laporanDropdownBtn">
+                    <div class="flex items-center gap-1 hover:text-orange-300 cursor-pointer transition-colors border-b-2 border-transparent hover:border-orange-500 pb-1">
+                        <a href="#">Laporan</a>
+                        <i class="fa-solid fa-caret-down"></i>
+                    </div>
+                    <div id="laporanDropdownMenu" class="dropdown-menu absolute left-0 mt-2 w-56 bg-white rounded-lg shadow-xl overflow-hidden border border-gray-100 z-50">
+                        <a href="#" class="block px-4 py-3 text-sm text-gray-700 hover:bg-orange-50 hover:text-orange-600 transition-colors border-b border-gray-50">Monitoring Progress DO</a>
+                        <a href="#" class="block px-4 py-3 text-sm text-gray-700 hover:bg-orange-50 hover:text-orange-600 transition-colors">Rekap Bahan Ajar</a>
+                    </div>
+                </li>
+                <li><a href="#" class="hover:text-orange-300 transition-colors border-b-2 border-transparent hover:border-orange-500 pb-1">Histori Transaksi</a></li>
+            </ul>
+
+            <button id="logoutBtn" class="bg-orange-500 hover:bg-orange-600 text-white font-bold py-2 px-5 rounded-lg shadow transition-colors flex items-center gap-2 text-sm border-none m-0 cursor-pointer">
+                <i class="fa-solid fa-right-from-bracket"></i> Logout
+            </button>
+        </div>
+    </nav>
+
+    <!-- Header Wave -->
+    <div class="relative z-10">
+        <svg viewBox="0 0 1440 250" class="w-full h-auto drop-shadow-md -mt-1" preserveAspectRatio="none">
+            <path fill="#f97316" fill-opacity="0.8" d="M0,64L48,85.3C96,107,192,149,288,154.7C384,160,480,128,576,106.7C672,85,768,75,864,85.3C960,96,1056,128,1152,144C1248,160,1344,160,1392,160L1440,160L1440,0L1392,0C1344,0,1248,0,1152,0C1056,0,960,0,864,0C768,0,672,0,576,0C480,0,384,0,288,0C192,0,96,0,48,0L0,0Z"></path>
+            <path fill="#1e3a8a" fill-opacity="1" d="M0,128L48,122.7C96,117,192,107,288,112C384,117,480,139,576,149.3C672,160,768,160,864,138.7C960,117,1056,75,1152,64C1248,53,1344,75,1392,85.3L1440,96L1440,0L1392,0C1344,0,1248,0,1152,0C1056,0,960,0,864,0C768,0,672,0,576,0C480,0,384,0,288,0C192,0,96,0,48,0L0,0Z"></path>
+        </svg>
+    </div>
+
+    <!-- Main Content Area VUE APP -->
+    <main class="mx-auto px-4 -mt-32 md:-mt-40 relative z-20 pb-12 max-w-[95%] xl:max-w-7xl">
+        
+        <!-- STOCK CONTAINER -->
+        <div id="stockApp" class="container flex flex-col gap-6">
+            
+            <!-- Area Header & Filter -->
+            <div class="bg-white rounded-3xl shadow-xl p-6 border border-gray-100">
+                <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 mb-4">
+                    
+                    <h2 class="text-2xl font-bold text-blue-900 m-0 flex items-center gap-3">
+                        <i class="fa-solid fa-layer-group text-orange-500"></i> Informasi Stok Bahan Ajar
+                    </h2>
+                    
+                    <!-- Area Filter Vue -->
+                    <div class="filter-container flex flex-wrap items-center gap-3 bg-gray-50 p-2 rounded-xl border border-gray-200 m-0 w-full lg:w-auto">
+                        <div class="select-filter flex items-center flex-wrap gap-2 w-full">
+                            <span class="text-sm font-bold text-gray-500 pl-2 mr-2"><i class="fa-solid fa-filter"></i> Filter:</span>
+                            
+                            <select v-model="selectedUpbjj" class="bg-white border border-gray-300 text-gray-700 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 cursor-pointer outline-none m-0">
+                                <option value="">Semua UPBJJ</option>
+                                <option v-for="(u, i) in upbjjList" :key="i">{{ u }}</option>
+                            </select>
+
+                            <select v-model="selectedKategori" :disabled="!selectedUpbjj" class="bg-white border border-gray-300 text-gray-700 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 outline-none m-0 disabled:bg-gray-200 disabled:cursor-not-allowed">
+                                <option value="">Semua Kategori</option>
+                                <option v-for="(k, i) in kategoriListFiltered" :key="i">{{ k }}</option>
+                            </select>
+                            
+                            <select v-model="sortBy" class="bg-white border border-gray-300 text-gray-700 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 cursor-pointer outline-none m-0">
+                                <option value="">Urutkan berdasarkan</option>
+                                <option value="judul">Judul</option>
+                                <option value="qty">Jumlah</option>
+                                <option value="harga">Harga</option>
+                            </select>
+                            
+                            <button @click="resetFilter" class="reset-filter-btn bg-gray-200 hover:bg-gray-300 text-gray-700 p-2 rounded-lg transition-colors border-none m-0 ml-auto lg:ml-0 shadow-sm" title="Reset Filter">
+                                <i class="fa fa-refresh" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row justify-between items-center mt-6 pt-5 border-t border-gray-100 gap-4">
+                    <label class="checkbox-filter flex items-center gap-2 cursor-pointer text-sm text-gray-700 font-medium m-0">
+                        <!-- Menjaga v-model aslimu -->
+                        <input type="checkbox" v-model="isSafety" class="w-4 h-4 text-orange-500 bg-gray-100 border-gray-300 rounded m-0 focus:ring-0">
+                        <span class="text-red-500 font-bold"><i class="fa-solid fa-triangle-exclamation"></i> Tampilkan stok menipis / kosong</span>
+                    </label>
+                    
+                    <button @click="openAddModal" class="find-button bg-orange-500 hover:bg-orange-600 text-white font-bold py-2.5 px-6 rounded-lg shadow transition-colors flex items-center gap-2 border-none text-sm w-full sm:w-auto justify-center m-0">
+                        <i class="fa fa-plus" aria-hidden="true"></i> Tambah Bahan Ajar
+                    </button>
+                </div>
+            </div>
+
+            <!-- Area Tabel Data -->
+            <div class="bg-white rounded-3xl shadow-xl border border-gray-100 overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm text-left text-gray-600">
+                        <thead>
+                            <tr>
+                                <th>Kode</th>
+                                <th>Judul</th>
+                                <th>Kategori</th>
+                                <th>UPBJJ</th>
+                                <th>Lokasi Rak</th>
+                                <th>Harga</th>
+                                <th class="text-center">Jumlah</th>
+                                <th class="text-center">Status</th>
+                                <th>Catatan</th>
+                                <th class="text-center">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Data Binding Array Vue -->
+                            <tr v-for="item in filteredData" :key="item.kode" class="hover:bg-blue-50 transition-colors">
+                                <td class="font-bold text-blue-900">{{ item.kode }}</td>
+                                <td class="font-medium text-gray-800">{{ item.judul }}</td>
+                                <td><span class="bg-gray-100 px-2 py-1 text-xs rounded text-gray-600 border border-gray-200">{{ item.kategori }}</span></td>
+                                <td>{{ item.upbjj }}</td>
+                                <td><i class="fa-solid fa-location-dot text-gray-400 mr-1"></i> {{ item.lokasiRak }}</td>
+                                <td class="whitespace-nowrap font-medium text-gray-700">Rp {{ item.harga.toLocaleString('id-ID') }}</td>
+                                <td class="text-center font-bold text-lg" :class="item.qty < 50 ? 'text-red-600' : 'text-gray-800'">{{ item.qty }}</td>
+                                
+                            
+                                <td class="text-center">
+                                    <span :class="statusKelas(item)" class="px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap inline-block">
+                                        {{ statusText(item) }}
+                                    </span>
+                                </td>
+                                
+                                <td v-html="item.catatanHTML" class="text-xs"></td>
+                                
+                                <td>
+                                    <div class="flex items-center justify-center gap-2">
+                                        <button @click="editItem(item)" class="edit bg-yellow-400 hover:bg-yellow-500 text-white w-8 h-8 rounded shadow flex items-center justify-center transition-colors border-none m-0" title="Edit">
+                                            <i class="fa fa-pencil" aria-hidden="true"></i>
+                                        </button>
+                                        <button @click="deleteItem(item)" class="delete bg-red-500 hover:bg-red-600 text-white w-8 h-8 rounded shadow flex items-center justify-center transition-colors border-none m-0" title="Hapus">
+                                            <i class="fa fa-trash-o" aria-hidden="true"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr v-if="filteredData.length === 0">
+                                <td colspan="10" class="text-center py-8 text-gray-500 italic font-medium">Data bahan ajar tidak ditemukan sesuai filter.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Script Vue dan Data Aslimu -->
+    <script src="https://unpkg.com/vue@3.4.38/dist/vue.global.prod.js"></script>
+    <script src="js/dataBahanAjar.js"></script>
+    <script src="js/stock-app.js"></script>
+    <script src="js/script.js"></script>
+
+    <!-- Fungsi interaksi Dropdown & Logout Navbar -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const dropdownBtn = document.getElementById('laporanDropdownBtn');
+            const dropdownMenu = document.getElementById('laporanDropdownMenu');
+
+            if (dropdownBtn && dropdownMenu) {
+                dropdownBtn.addEventListener('click', (e) => {
+                    e.preventDefault(); 
+                    if (dropdownMenu.style.display === 'block') {
+                        dropdownMenu.style.display = 'none';
+                        dropdownMenu.style.opacity = '0';
+                        dropdownMenu.style.transform = 'translateY(10px)';
+                    } else {
+                        dropdownMenu.style.display = 'block';
+                        setTimeout(() => {
+                            dropdownMenu.style.opacity = '1';
+                            dropdownMenu.style.transform = 'translateY(0)';
+                        }, 10);
+                    }
+                });
+
+                document.addEventListener('click', (e) => {
+                    if (!dropdownBtn.contains(e.target)) {
+                        dropdownMenu.style.display = 'none';
+                        dropdownMenu.style.opacity = '0';
+                        dropdownMenu.style.transform = 'translateY(10px)';
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
